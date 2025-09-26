@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { Server } from 'socket.io';
+import DatabaseEventListener from './utils/database-listener';
 
 export default {
   /**
@@ -8,7 +9,22 @@ export default {
    *
    * This gives you an opportunity to extend code.
    */
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register({ strapi }: { strapi: Core.Strapi }) {
+    // Handle graceful shutdown
+    process.on('SIGTERM', () => {
+      strapi.log.info('SIGTERM received, cleaning up database listener...');
+      if ((strapi as any).dbListener) {
+        (strapi as any).dbListener.cleanup();
+      }
+    });
+
+    process.on('SIGINT', () => {
+      strapi.log.info('SIGINT received, cleaning up database listener...');
+      if ((strapi as any).dbListener) {
+        (strapi as any).dbListener.cleanup();
+      }
+    });
+  },
 
   /**
    * An asynchronous bootstrap function that runs before
@@ -68,6 +84,21 @@ export default {
       }
     } catch (error) {
       strapi.log.error('Error configuring webhook:', error);
+    }
+
+    // Initialize Database Event Listener
+    try {
+      const dbListener = new DatabaseEventListener();
+      (strapi as any).dbListener = dbListener;
+      
+      // Setup database event listener after a short delay to ensure DB is ready
+      setTimeout(() => {
+        dbListener.setupEventListener();
+      }, 2000);
+      
+      strapi.log.info('Database event listener initialization scheduled');
+    } catch (error) {
+      strapi.log.error('Error initializing database event listener:', error);
     }
   },
 };
