@@ -8,7 +8,7 @@ export default {
         data: result,
         timestamp: new Date().toISOString()
       });
-      strapi.log.info('Emergency Status created event emitted via Socket.IO');
+      strapi.log.info('About created event emitted via Socket.IO');
     }
   },
 
@@ -21,7 +21,7 @@ export default {
         data: result,
         timestamp: new Date().toISOString()
       });
-      strapi.log.info('Emergency Status updated event emitted via Socket.IO');
+      strapi.log.info('About updated event emitted via Socket.IO');
     }
   },
 
@@ -34,7 +34,7 @@ export default {
         data: result,
         timestamp: new Date().toISOString()
       });
-      strapi.log.info('Emergency Status deleted event emitted via Socket.IO');
+      strapi.log.info('About deleted event emitted via Socket.IO');
     }
   }
 };

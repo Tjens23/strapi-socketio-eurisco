@@ -32,5 +32,42 @@ export default {
     } else {
       strapi.log.warn('Socket.IO not initialized: httpServer not found');
     }
+
+    // Set up webhook programmatically
+    try {
+      const webhookStore = strapi.store({ type: 'core', name: 'webhook' });
+      const webhookData = await webhookStore.get({ key: 'webhooks' });
+      const existingWebhooks: any[] = Array.isArray(webhookData) ? webhookData : [];
+      
+      // Check if our webhook already exists
+      const webhookUrl = `${process.env.HOST || 'http://localhost'}:${process.env.PORT || 1337}/api/notify`;
+      const webhookExists = existingWebhooks.some((webhook: any) => webhook.url === webhookUrl);
+      
+      if (!webhookExists) {
+        const newWebhook = {
+          name: 'Content Events Webhook',
+          url: webhookUrl,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          events: [
+            'entry.create',
+            'entry.update', 
+            'entry.delete',
+            'entry.publish',
+            'entry.unpublish'
+          ],
+          enabled: true,
+        };
+        
+        existingWebhooks.push(newWebhook);
+        await webhookStore.set({ key: 'webhooks', value: existingWebhooks });
+        strapi.log.info('Webhook configured successfully:', webhookUrl);
+      } else {
+        strapi.log.info('Webhook already exists:', webhookUrl);
+      }
+    } catch (error) {
+      strapi.log.error('Error configuring webhook:', error);
+    }
   },
 };
