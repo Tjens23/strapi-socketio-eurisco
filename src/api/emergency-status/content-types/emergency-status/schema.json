@@ -1,0 +1,38 @@
+{
+  "kind": "singleType",
+  "collectionName": "emergency_statuses",
+  "info": {
+    "singularName": "emergency-status",
+    "pluralName": "emergency-statuses",
+    "displayName": "Emergency Status",
+    "description": "Current emergency status of the organization"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "currentStatus": {
+      "type": "enumeration",
+      "enum": ["normal-drift", "skaerpet", "noeddrift"],
+      "default": "normal-drift",
+      "required": true
+    },
+    "statusMessage": {
+      "type": "text"
+    },
+    "lastUpdated": {
+      "type": "datetime",
+      "default": null
+    },
+    "updatedBy": {
+      "type": "string"
+    },
+    "bannerColor": {
+      "type": "enumeration",
+      "enum": ["green", "yellow", "red"],
+      "default": "green"
+    }
+  }
+}
+

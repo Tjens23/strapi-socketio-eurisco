@@ -1,0 +1,22 @@
+export default [
+  'strapi::logger',
+  'strapi::errors',
+  'strapi::security',
+  {
+    name: 'strapi::cors',
+    config: {
+      headers: '*',
+      origin: [
+        'http://localhost:8000', // Gatsby development server
+        'http://127.0.0.1:8000',
+        'http://127.0.0.1:3000',
+      ]
+    }
+  },
+  'strapi::poweredBy',
+  'strapi::query',
+  'strapi::body',
+  'strapi::session',
+  'strapi::favicon',
+  'strapi::public',
+];

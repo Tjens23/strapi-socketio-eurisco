@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contacts",
+  "info": {
+    "singularName": "contact",
+    "pluralName": "contacts",
+    "displayName": "Contact",
+    "description": "Emergency and operational contacts"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "role": {
+      "type": "string",
+      "required": true
+    },
+    "department": {
+      "type": "string"
+    },
+    "primaryPhone": {
+      "type": "string",
+      "required": true
+    },
+    "secondaryPhone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "emergencyOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "availability": {
+      "type": "enumeration",
+      "enum": ["always", "business-hours", "on-call", "emergency-only"],
+      "default": "business-hours"
+    },
+    "contactType": {
+      "type": "enumeration",
+      "enum": ["internal", "external", "vendor", "emergency-service"],
+      "required": true
+    },
+    "priority": {
+      "type": "integer",
+      "default": 1
+    },
+    "notes": {
+      "type": "text"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

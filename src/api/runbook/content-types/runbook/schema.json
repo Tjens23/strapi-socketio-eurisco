@@ -1,0 +1,75 @@
+{
+  "kind": "collectionType",
+  "collectionName": "runbooks",
+  "info": {
+    "singularName": "runbook",
+    "pluralName": "runbooks",
+    "displayName": "Runbook",
+    "description": "Operational runbooks and technical procedures"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "description": {
+      "type": "text"
+    },
+    "content": {
+      "type": "richtext",
+      "required": true
+    },
+    "system": {
+      "type": "string",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["infrastructure", "application", "network", "security", "database", "monitoring"],
+      "required": true
+    },
+    "troubleshootingSteps": {
+      "type": "json"
+    },
+    "prerequisites": {
+      "type": "text"
+    },
+    "expectedOutcome": {
+      "type": "text"
+    },
+    "rollbackProcedure": {
+      "type": "richtext"
+    },
+    "relatedContacts": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::contact.contact"
+    },
+    "version": {
+      "type": "string",
+      "default": "1.0"
+    },
+    "lastTested": {
+      "type": "date"
+    },
+    "testingNotes": {
+      "type": "text"
+    },
+    "tags": {
+      "type": "string"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}
+
